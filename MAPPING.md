@@ -48,25 +48,35 @@ the model unset so it inherits. See that file for the current tier→model choic
 
 ---
 
-## Target: opencode
+## Target: opencode (2.0)
 
 - **Global config dir:** `~/.config/opencode/`
 - **Agents:** `agents/<name>.md`. Frontmatter:
-  - `kind: subagent` → `mode: subagent`; `kind: primary` → `mode: primary`
-  - `access: read-only` → `permission: { edit: deny }` (add `webfetch: deny`
-    unless the agent needs the web; `bash` stays allowed for read-only inspection)
-  - `access: read-write` → omit edit denial
-  - `model_tier` → `model:` with the concrete model from `models.md`, or omit to
-    inherit when the tier is the default
-  - keep `description`; the prompt body becomes the agent body (no `prompt:` key)
-  - add `temperature` low (~0.1–0.3) for review/security/analysis agents
+  - `description` kept as-is; the prompt body becomes the agent body (no
+    `prompt:` key)
+  - `kind: subagent` → `mode: subagent` (add for subagents; omit otherwise)
+  - `access: read-only` → deny rules in the `permissions` list:
+    `{ action: edit, resource: "*", effect: deny }`, plus
+    `{ action: webfetch, resource: "*", effect: deny }` unless the agent needs
+    the web (web research agents get edit deny only)
+  - `model_tier` → optional `model: <provider>/<model>#<variant>` pinned to the
+    tier's model. Subagent/research roles use the matching variant
+    (`#subagent`, `#research`); omit the pin when the tier equals the
+    configured default
 - **Skills:** `skills/<name>/SKILL.md` (verbatim).
 - **Commands:** `commands/<name>.md`, keeping the `plz-` name as-is (invoked
-  `/plz-ship`, `/plz-review-loop`, …). Frontmatter `description`; body verbatim.
-  Argument placeholders `$ARGUMENTS` / `$1`, shell injection `` !`cmd` ``, and
-  `@file` references are all supported. Body references like "the plz-ship
-  workflow" render as the slash command `/plz-ship`.
+  `/plz-ship`, `/plz-review-loop`, …). Generated frontmatter keeps only
+  `description`; `name` and `args` are neutral-only. Argument placeholders
+  `$ARGUMENTS` / `$1`, shell injection `` !`cmd` ``, and `@file` references are
+  all supported. Body references like "the plz-ship workflow" render as the
+  slash command `/plz-ship`.
 - **Global rules:** `preferences/working-rules.md` → `~/.config/opencode/AGENTS.md`.
+- **Machine config files** (never in this repo — environment specific):
+  `opencode.jsonc` (default model, permissions, plugins list, provider model
+  limits/variants), `cli.json` (v2 UI settings), `ocx.jsonc` + `profiles/`
+  (ocx profile setup), `service.json` (contains credentials), `local-plugins/`
+  and `plugins/` (plugin code and node_modules). `local-plugins/vigil` and
+  `local-plugins/notify` are referenced from `opencode.jsonc` under `plugins`.
 - **Built-in read-only recon:** opencode ships `explore` (local) and `scout`
   (dependency/upstream); reference those instead of creating a recon agent.
 

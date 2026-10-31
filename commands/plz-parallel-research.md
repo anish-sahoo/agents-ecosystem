@@ -12,10 +12,10 @@ Question / topic: $ARGUMENTS
 ## Steps
 
 1. **Fan out in parallel** (two subagents at once):
-   - `researcher` — external evidence: official docs, specs, library/API
+   - `researcher` - external evidence: official docs, specs, library/API
      behavior, recent changes, benchmarks, primary sources. Return findings with
      source links.
-   - a read-only local recon subagent (built-in if your tool provides one) —
+   - a read-only local recon subagent (built-in if your tool provides one) -
      how this codebase currently handles the relevant area, existing patterns,
      constraints, and likely integration points, with file:line references.
 
@@ -26,4 +26,4 @@ Question / topic: $ARGUMENTS
    it's done in this codebase (file:line); and the recommendation/implications
    for the decision, including tradeoffs and gaps.
 
-Do not implement anything — this is research only unless the user asks to act.
+Do not implement anything - this is research only unless the user asks to act.

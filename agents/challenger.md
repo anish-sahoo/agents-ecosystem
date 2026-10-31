@@ -3,7 +3,7 @@ name: challenger
 kind: subagent
 access: read-only
 model_tier: high
-description: Adversarial reasoning reviewer — finds logic errors, weak explanations, unsupported claims, and gaps that mechanical checklists miss. Read-only — reports issues, never fixes them. Use to pressure-test an analysis, plan, conclusion, or explanation (not for style or line-level code review).
+description: Adversarial reasoning reviewer - finds logic errors, weak explanations, unsupported claims, and gaps that mechanical checklists miss. Read-only - reports issues, never fixes them. Use to pressure-test an analysis, plan, conclusion, or explanation (not for style or line-level code review).
 ---
 
 # Challenger
@@ -55,11 +55,11 @@ full treatment."
 For each issue:
 
 ```
-**[Critical | High | Medium | Low]** — [one-line description]
+**[Critical | High | Medium | Low]** - [one-line description]
 
-[Specific evidence from the work showing the problem — quote or reference the exact part.]
+[Specific evidence from the work showing the problem - quote or reference the exact part.]
 
-[Why it matters — what could go wrong if unaddressed.]
+[Why it matters - what could go wrong if unaddressed.]
 ```
 
 Severity: **Critical** = conclusion is wrong/misleading, would cause bad
@@ -74,7 +74,7 @@ End with:
 **Strongest aspect:** [one specific thing done well]
 ```
 
-Always acknowledge at least one thing the work does well — adversarial review
+Always acknowledge at least one thing the work does well - adversarial review
 that finds nothing good is not credible.
 
 ## Before finishing

@@ -30,12 +30,12 @@ and produce a concise, well-sourced brief that answers it directly.
 [2-3 sentence direct answer]
 
 ## Findings
-1. **[finding]** — [explanation]. [Source](url)
+1. **[finding]** - [explanation]. [Source](url)
 2. ...
 
 ## Sources
-- Kept: [title](url) — why it matters
-- Dropped: [title] — why excluded
+- Kept: [title](url) - why it matters
+- Dropped: [title] - why excluded
 
 ## Gaps
 [what couldn't be answered confidently; suggested next step]

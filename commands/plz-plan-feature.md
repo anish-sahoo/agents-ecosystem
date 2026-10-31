@@ -5,7 +5,7 @@ args: true
 ---
 
 Produce a reviewed implementation plan for the goal below. Do **not** write any
-implementation code — the output is an approved plan.
+implementation code - the output is an approved plan.
 
 Goal: $ARGUMENTS
 

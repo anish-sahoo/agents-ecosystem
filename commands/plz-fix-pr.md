@@ -5,7 +5,7 @@ args: true
 ---
 
 Fix review comments and CI failures on this pull request. Do NOT create a new
-pull request — all fixes go on the existing source branch.
+pull request - all fixes go on the existing source branch.
 
 PR (URL or number): $ARGUMENTS
 

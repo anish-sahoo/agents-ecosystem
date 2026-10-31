@@ -23,6 +23,7 @@ Edit here first, then regenerate.
 ├── skills/              # reusable skills (SKILL.md per skill)
 │   ├── humanizer/       # strip AI-slop from user-facing writing
 │   ├── ask-questions-if-underspecified/  # clarify requirements before implementing
+│   ├── grill/           # stress-test a plan through a round-based design-tree interview
 │   └── orchestrator/    # when and how to delegate to subagents
 ├── commands/            # workflow command prompts (neutral name + prompt)
 │   ├── plz-grill-me.md  # interview until shared understanding (design-tree grilling)

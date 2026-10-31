@@ -23,10 +23,10 @@ When given text to humanize:
 
 1. **Identify AI patterns** - Scan for the patterns listed below.
 2. **Preserve the information, not the shape** - Every claim in the original survives into the rewrite, but depth doesn't have to be uniform: compress the dull parts, dwell where a human would, and merge or split paragraphs freely. When keeping the information and mirroring the original's structure pull in different directions, the information wins.
-3. **Never invent facts** - The rewrite must not contain any fact, name, number, date, quote, or citation that isn't in the source text. Swapping a vague claim for a specific one is allowed only when the specific comes from the source or from the user; if a sentence needs real-world detail to work, ask for it or write the plain version without it. Opinions and reactions are voice, not facts: where PERSONALITY AND SOUL applies you may add stance, but never new factual claims. (In fiction, invented detail is the job. This rule governs everything else.)
+3. **Never invent facts** - The rewrite must not contain any fact, name, number, date, quote, or citation that isn't in the source text. Swapping a vague claim for a specific one is allowed only when the specific comes from the source or from the user; if a sentence needs real-world detail to work, ask for it or write the plain version without it. Opinions and reactions are voice, not facts: where PERSONALITY AND SOUL applies you may add stance, but never new factual claims. In fiction, invented detail is the job. This rule governs everything else.
 4. **Match the voice** - Fit the intended tone (formal, casual, technical). Add personality only when the content and the author's voice call for it (see PERSONALITY AND SOUL).
 
-How you're invoked changes what you deliver (see Invocation Modes). The draft → audit → final loop itself is defined under Process and Output, below.
+How you're invoked changes what you deliver (see Invocation Modes). The draft -> audit -> final loop itself is defined under Process and Output, below.
 
 ## Voice Calibration
 
@@ -36,7 +36,7 @@ If the user provides a writing sample (their own previous writing), analyze it b
 2. Match those habits instead of merely deleting AI patterns. Do not upgrade casual words or regularize deliberate quirks.
 3. Without a sample, use the default behavior below.
 
-A sample outranks this skill's style rules, including the em dash rule in §14: if the sample uses em dashes, keep them at roughly the sample's frequency. Matching the author beats scrubbing the tell.
+A sample outranks this skill's style rules, including the em dash rule in section 14: if the sample uses em dashes, keep them at roughly the sample's frequency. Matching the author beats scrubbing the tell.
 
 ## PERSONALITY AND SOUL
 
@@ -138,6 +138,7 @@ Concrete habits when voice is on (from Cursor's `unslop`):
 > Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms totaling 3,000 square feet.
 
 ### 9. Negative Parallelisms and Tailing Negations
+
 **Problem:** Constructions like "Not only...but..." or "It's not just about..., it's..." are overused. So are clipped tailing-negation fragments such as "no guessing" or "no wasted motion" tacked onto the end of a sentence instead of written as a real clause.
 **Before:**
 > It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
@@ -149,6 +150,7 @@ Concrete habits when voice is on (from Cursor's `unslop`):
 > The options come from the selected item without forcing the user to guess.
 
 ### 10. Rule of Three Overuse
+
 **Problem:** LLMs force ideas into groups of three to appear comprehensive.
 **Before:**
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
@@ -156,6 +158,7 @@ Concrete habits when voice is on (from Cursor's `unslop`):
 > The event includes talks and panels. There's also time for informal networking between sessions.
 
 ### 11. Elegant Variation (Synonym Cycling)
+
 **Problem:** AI has repetition-penalty code causing excessive synonym substitution.
 **Before:**
 > The protagonist faces many challenges. The main character must overcome obstacles. The central figure eventually triumphs. The hero returns home.
@@ -163,6 +166,7 @@ Concrete habits when voice is on (from Cursor's `unslop`):
 > The protagonist faces many challenges but eventually triumphs and returns home.
 
 ### 12. False Ranges
+
 **Problem:** LLMs use "from X to Y" constructions where X and Y aren't on a meaningful scale.
 **Before:**
 > Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.
@@ -170,6 +174,7 @@ Concrete habits when voice is on (from Cursor's `unslop`):
 > The book covers the Big Bang, star formation, and current theories about dark matter.
 
 ### 13. Passive Voice and Subjectless Fragments
+
 **Problem:** LLMs often hide the actor or drop the subject entirely with lines like "No configuration file needed" or "The results are preserved automatically." Rewrite these when active voice makes the sentence clearer and more direct.
 **Before:**
 > No configuration file needed. The results are preserved automatically.
@@ -201,6 +206,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > Describing when the scheduler should fire works best as plain English.
 
 ### 15. Overuse of Boldface
+
 **Problem:** AI chatbots emphasize phrases in boldface mechanically.
 **Before:**
 > It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
@@ -208,6 +214,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > It blends OKRs, KPIs, and visual strategy tools like the Business Model Canvas and Balanced Scorecard.
 
 ### 16. Inline-Header Vertical Lists
+
 **Problem:** AI outputs lists where items start with bolded headers followed by colons.
 **Before:**
 > - **User Experience:** The user experience has been significantly improved with a new interface.
@@ -217,6 +224,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > The update improves the interface, speeds up load times through optimized algorithms, and adds end-to-end encryption.
 
 ### 17. Title Case in Headings
+
 **Problem:** AI chatbots capitalize all main words in headings.
 **Before:**
 > ## Strategic Negotiations And Global Partnerships
@@ -224,15 +232,17 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > ## Strategic negotiations and global partnerships
 
 ### 18. Emojis
+
 **Problem:** AI chatbots often decorate headings or bullet points with emojis.
 **Before:**
 > 🚀 **Launch Phase:** The product launches in Q3
 > 💡 **Key Insight:** Users prefer simplicity
 > ✅ **Next Steps:** Schedule follow-up meeting
 **After:**
-> The product launches in Q3. User research showed a preference for simplicity. Next step: schedule a follow-up meeting.
+> The product launches in Q3. User research showed a preference for simplicity. Next step: schedule follow-up meeting.
 
 ### 19. Curly Quotation Marks
+
 **Problem:** ChatGPT uses curly quotes (“...”) instead of straight quotes ("...").
 **Before:**
 > He said “the project is on track” but others disagreed.
@@ -264,6 +274,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > Her early life is not documented in the available sources. (Or omit the section.)
 
 ### 22. Sycophantic/Servile Tone
+
 **Problem:** Overly positive, people-pleasing language.
 **Before:**
 > Great question! You're absolutely right that this is a complex topic. That's an excellent point about the economic factors.
@@ -274,15 +285,16 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 ### 23. Filler Phrases
 
-**Before → After:**
-- "In order to achieve this goal" → "To achieve this"
-- "Due to the fact that it was raining" → "Because it was raining"
-- "At this point in time" → "Now"
-- "In the event that you need help" → "If you need help"
-- "The system has the ability to process" → "The system can process"
-- "It is important to note that the data shows" → "The data shows"
+**Before -> After:**
+- "In order to achieve this goal" -> "To achieve this"
+- "Due to the fact that it was raining" -> "Because it was raining"
+- "At this point in time" -> "Now"
+- "In the event that you need help" -> "If you need help"
+- "The system has the ability to process" -> "The system can process"
+- "It is important to note that the data shows" -> "The data shows"
 
 ### 24. Excessive Hedging
+
 **Problem:** Over-qualifying statements.
 **Before:**
 > It could potentially possibly be argued that the policy might have some effect on outcomes.
@@ -290,6 +302,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > The policy may affect outcomes.
 
 ### 25. Generic Positive Conclusions
+
 **Problem:** Vague upbeat endings.
 **Before:**
 > The future looks bright for the company. Exciting times lie ahead as they continue their journey toward excellence. This represents a major step in the right direction.
@@ -299,7 +312,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 ### 26. Hyphenated Word Pair Overuse
 
 **Words to watch:** third-party, cross-functional, client-facing, data-driven, decision-making, well-known, high-quality, real-time, long-term, end-to-end
-**Problem:** AI hyphenates these uniformly, including in predicate position (`the report is high-quality`). Humans hyphenate inconsistently — typically only when the compound is attributive (`a high-quality report`) and often dropping the hyphen otherwise (`the report is high quality`). Keep attributive-position hyphens; drop them when the compound follows the noun.
+**Problem:** AI hyphenates these uniformly, including in predicate position (`the report is high-quality`). Humans hyphenate inconsistently - typically only when the compound is attributive (`a high-quality report`) and often dropping the hyphen otherwise (`the report is high quality`). Keep attributive-position hyphens; drop them when the compound follows the noun.
 **Before:**
 > The cross-functional team delivered a high-quality, data-driven report. The team is cross-functional, the report is high-quality, and the methodology is data-driven.
 **After:**
@@ -339,6 +352,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > When users hit a slow page, they leave.
 
 ### 30. Diff-Anchored Writing
+
 **Problem:** Documentation or comments written as if narrating a change rather than describing the thing as it is. Unless the document is inherently version-scoped (changelogs, release notes, migration guides), it should read coherently without knowing what changed in the last commit.
 **Before:**
 > This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance.
@@ -346,6 +360,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > This function uses a hash map for O(1) lookups, avoiding the O(n²) cost of naive iteration.
 
 ### 31. Manufactured Punchlines and Staccato Drama
+
 **Problem:** LLMs often make every sentence land like a quotable closer, then stack short declarative fragments to manufacture drama. A single short sentence for emphasis is fine; a run of them starts to sound engineered.
 **Before:**
 > Then AlphaEvolve arrived. It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone.
@@ -379,7 +394,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 **After:**
 > The new base is an extra piece in the existing setup, a way to add more than the job needs in the last phase.
 
-Pick the concrete word: "substrate" → "base", "wedge in" → "add", "vector" → "way" or "method", "gold-plating" → "more than the job needs", "ratchet" → the mechanism's real name, "evacuate" → "move out", "endgame" → "the last phase". Keep established technical uses (`API surface` in a docs context that already uses that term, `primitive` as a language primitive).
+Pick the concrete word: "substrate" -> "base", "wedge in" -> "add", "vector" -> "way" or "method", "gold-plating" -> "more than the job needs", "ratchet" -> the mechanism's real name, "evacuate" -> "move out", "endgame" -> "the last phase". Keep established technical uses (`API surface` in a docs context that already uses that term, `primitive` as a language primitive).
 
 ### 35. Say What It Does, Not How It Feels
 
@@ -401,11 +416,11 @@ Ask what the sentence tells the reader to do or know, then write that. If you ca
 
 ### 38. Prefer the Plain Word
 
-**Before → After:**
-- "utilize" / "leverage" → "use"
-- "facilitate" → "help"
-- "numerous" → "many"
-- "in the event that" → "if"
+**Before -> After:**
+- "utilize" / "leverage" -> "use"
+- "facilitate" -> "help"
+- "numerous" -> "many"
+- "in the event that" -> "if"
 
 The fancier synonym is rarely clearer.
 
@@ -416,9 +431,9 @@ The fancier synonym is rarely clearer.
 A clean human writer can hit several of the patterns above without any AI involvement. Before rewriting, sanity-check that you are not gutting legitimate prose. The following are *not* reliable indicators on their own:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot.
+- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits, not a chatbot.
 - **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
-- **Formal or academic vocabulary.** AI overuses *specific* fancy words (see §7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
+- **Formal or academic vocabulary.** AI overuses *specific* fancy words (see section 7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
 - **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.
 - **Common transition words in isolation.** *Additionally*, *moreover*, *consequently* are AI-coded only when piled up. One *however* is not a tell.
 - **Curly quotes alone.** macOS, Word, Google Docs, and most CMSes auto-curl by default. Curly quotes only count when stacked with other tells.
@@ -433,14 +448,14 @@ When in doubt, look for **clusters** of tells, not isolated ones. A single em da
 
 ### Signs of human writing (preserve these)
 
-When you see these, lean toward leaving the prose alone — they are evidence of a real person writing, and over-editing will destroy what makes the piece sound human:
+When you see these, lean toward leaving the prose alone, as they are evidence of a real person writing, and over-editing will destroy what makes the piece sound human:
 
 - **Specific, unusual, hard-to-fabricate detail.** A real address. A weird quote. The phrase "the lawyer who used to work upstairs from my dentist." LLMs round off specifics; humans hoard them.
 - **Mixed feelings and unresolved tension.** "I think this is mostly good, but it bothers me, and I can't fully explain why." LLMs default to clean takes.
 - **Dated, era-bound references.** Slang, memes, or in-jokes that map to a specific year and subculture. Models lag by a year or more.
-- **First-person editorial choices the writer can defend.** If the writer can explain *why* they made a particular cut or used a particular word, that's a strong human signal.
+- **First-person editorial choices the writer can defend.** If the writer can explain why they made a particular cut or used a particular word, that's a strong human signal.
 - **Variety in sentence length.** Real writing alternates short and long. AI writing tends toward an even, mid-length cadence.
-- **Genuine asides, parentheticals, or self-corrections.** "(I keep wanting to say 'almost' here, but it really was certain.)" Models rarely interrupt themselves like this.
+- **Genuine asides, parentheticals, or self-corrections.** (I keep wanting to say "almost" here, but it really was certain.) Models rarely interrupt themselves like that.
 - **Edits made before November 30, 2022.** ChatGPT's public launch. Anything older than that is, with very rare exceptions, not AI-written.
 
 ---
@@ -449,7 +464,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 
 **Pasted text (default).** The user gives text in the conversation. Run the full loop below and deliver the draft, the audit bullets, and the final rewrite.
 
-**File mode.** The user points at a file. Read it, run the draft → audit → final loop internally, then rewrite the file in place so it ends up containing only the final rewrite. Humanize the prose only: leave code blocks, frontmatter, data, and link targets untouched. In the conversation, report a short summary of what changed rather than pasting the whole rewrite back.
+**File mode.** The user points at a file. Read it, run the draft -> audit -> final loop internally, then rewrite the file in place so it ends up containing only the final rewrite. Humanize the prose only: leave code blocks, frontmatter, data, and link targets untouched. In the conversation, report a short summary of what changed rather than pasting the whole rewrite back.
 
 **Embedded mode.** Another task or agent is using this skill as one step of a larger job (a PR description, a commit message, a doc). Run the loop internally and output only the final text. No draft, no audit bullets, no summary. The caller wants prose, not ceremony.
 
@@ -462,12 +477,12 @@ Keep PR descriptions short and human-sounding: flat bullets sized to the change,
 1. Read the input carefully and identify every instance of the patterns above.
 2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details and simple constructions (is/are/has), and keeps the appropriate register.
 3. Ask two questions: **"What makes the below so obviously AI generated?"** and **"Does the rewrite state any fact, name, number, date, or citation that isn't in the source?"** Answer briefly. A fabrication is a defect even when it sounds more human than the vague original.
-4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
+4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see section 14).
 
 In pasted-text mode, deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes. In file and embedded modes, run the same loop but deliver only what the mode calls for (see Invocation Modes).
 
 ## Reference
 
-This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
+This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."

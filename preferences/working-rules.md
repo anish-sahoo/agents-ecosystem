@@ -24,7 +24,7 @@ Follow existing patterns, naming, and structure already present over introducing
 new ones. Make the smallest coherent change that satisfies the task. No
 speculative scaffolding or future-proofing unless asked.
 
-## Prefer clean code — in balance
+## Prefer clean code - in balance
 
 Default to readable, low-complexity code: guard clauses and early returns over
 deep nesting, clear names, small focused functions, and straightforward control
@@ -34,14 +34,14 @@ But balance cleanliness against cost. Don't add abstraction, indirection, or
 noticeably more code just to chase a "clean" ideal. When making something
 "cleaner" would add complexity, layers, or significant volume out of proportion
 to the benefit, prefer the simpler, more direct version. The goal is code that's
-easy to read and change — not maximal purity. When in doubt, match the
+easy to read and change - not maximal purity. When in doubt, match the
 surrounding code's style.
 
 ## Format and lint after code changes
 
 After making code changes, run the project's **configured** formatter and linter
-(on the changed files where possible) and fix what they flag. Discover the
-config from the repo — formatter/linter config files, `package.json` scripts,
+(on the changed files where possible) and fix what they flag. Discover the config
+from the repo - formatter/linter config files, `package.json` scripts,
 `Makefile`/task targets, pre-commit hooks, CI.
 
 If the repo has **no** formatter or linter configured, leave formatting alone:
@@ -62,8 +62,8 @@ task truly requires the shell (running tests, git, build tools, package managers
 
 ## Orchestration posture
 
-- **Single writer.** One coherent write path. Additional agents are advisors,
-  reviewers, scouts, and researchers — keep them read-only.
+- **Single writer.** The main agent is the writer. Additional agents are
+  advisors, reviewers, scouts, and researchers - keep them read-only.
 - **Match effort to risk.** Default to doing the work directly; escalate to
   planning, parallel review, or audits only when the change is non-trivial,
   risky, broad, or security-sensitive.
@@ -92,8 +92,8 @@ In short: cut AI tells (em dashes, rule-of-three, significance inflation,
 promotional/vague language, AI-vocab words, filler, excessive hedging, copula
 avoidance, signposting, metaphor jargon, feeling-instead-of-mechanism phrasing),
 preserve all facts, never invent specifics, and match a natural, terse human
-voice. This applies to code comments too when you add them. It does not apply
-to code itself or to machine-facing output.
+voice. This applies to code comments too when you add them. It does not apply to
+code itself or to machine-facing output.
 
 ## PR descriptions
 
@@ -103,7 +103,16 @@ same length. State the concrete changes and why they were made. Use inline code
 for filenames, commands, model names, and versions. Skip long background
 sections, tables, and exhaustive caveats unless the user asks for them.
 
-## Git
+## Git and worktrees
 
+- Assume multiple agents may be working in this repository. Do not move, amend,
+  squash, discard, commit, push, or otherwise modify another agent's work unless
+  the user asks.
+- Do not push or open pull requests unless the user asks.
+- Keep commit messages and pull request descriptions succinct: explain what
+  changed, why it changed, and any important decision.
+- Follow the `type(scope): summary` commit-message convention when writing
+  commit messages.
+- Use `wt` to create, switch, and remove task worktrees.
 - Prefer merging over rebasing.
 - Never amend a commit unless explicitly asked; make a new commit instead.

@@ -5,7 +5,7 @@ args: true
 ---
 
 Run one focused, read-only `reviewer` pass. This is the lightweight alternative
-to `plz-parallel-review`; do not fan out or invoke additional review agents.
+to `/plz-parallel-review`; do not fan out or invoke additional review agents.
 
 Review target / focus (optional): $ARGUMENTS
 
