@@ -75,10 +75,12 @@ the model unset so it inherits. See that file for the current tier→model choic
   `opencode.jsonc` (default model, permissions, plugins list, provider model
   limits/variants), `cli.json` (v2 UI settings), `ocx.jsonc` + `profiles/`
   (ocx profile setup), `service.json` (contains credentials), `local-plugins/`
-  and `plugins/` (plugin code and node_modules). `local-plugins/vigil` and
-  `local-plugins/notify` are referenced from `opencode.jsonc` under `plugins`.
-- **Built-in read-only recon:** opencode ships `explore` (local) and `scout`
-  (dependency/upstream); reference those instead of creating a recon agent.
+  and `plugins/` (plugin code and node_modules). The active plugin list is
+  configured in `opencode.jsonc`.
+- **Built-in recon:** opencode ships the `explore` subagent for searching and
+  reading code or web sources. V2 does not include a `scout` agent.
+- **Implementation:** use the built-in `general` worker as described in
+  `orchestrator`. Leave its model unset so it inherits the session model.
 
 ## Target: Claude Code
 
@@ -98,17 +100,8 @@ the model unset so it inherits. See that file for the current tier→model choic
 - **Commands:** `~/.claude/commands/<name>.md`, keeping the `plz-` name.
   `$ARGUMENTS`, `$1`, `` !`cmd` `` and `@file` are supported.
 - **Global rules:** `preferences/working-rules.md` → `~/.claude/CLAUDE.md`.
-- **Parallelism:** Claude Code spawns subagents via the Task tool, one level
-  deep, same single-writer discipline as the neutral source assumes.
-
-## Target: Pi
-
-- **Global config dir:** `~/.pi/agent/`
-- **Skills:** copy `skills/<name>/` to `~/.pi/agent/skills/<name>/`; preserve supporting files.
-- **Commands:** `commands/<name>.md` → `~/.pi/agent/prompts/<name>.md`. Keep the description and prompt body; Pi supports `$ARGUMENTS` and positional arguments. Use `argument-hint` instead of the neutral `args` flag when the command takes arguments.
-- **Agents:** Pi has no built-in subagent resource format. Project each `agents/<name>.md` into a `prompts/agent-<name>.md` command, retain the role body and describe that it runs in the current session. Read-only access and model tiers are guidance only unless an extension enforces them.
-- **Global rules:** `preferences/working-rules.md` → `~/.pi/agent/AGENTS.md`.
-- **Extensions:** use `~/.pi/agent/extensions/` for behavior that needs lifecycle hooks or host integrations. Keep machine-specific paths and credentials out of the neutral source.
+- **Parallelism:** use a write-capable equivalent of `general` when available.
+  Follow `orchestrator` for file ownership and integration.
 
 ## Target: generic agent CLI
 
@@ -120,5 +113,4 @@ For any other runtime:
 - Treat `skills/*/SKILL.md` as context to inject when its trigger matches.
 - Apply `preferences/working-rules.md` as always-on system guidance and
   `preferences/models.md` to choose models by capability tier.
-- Preserve the core invariants: single writer, read-only reviewers/advisors,
-  match orchestration effort to risk.
+- Follow `orchestrator` for delegation. Keep reviewers and advisors read-only.

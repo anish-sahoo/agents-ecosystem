@@ -26,22 +26,21 @@ has no unresolved frontier.
 - Use the `planner` subagent for a concrete plan: ordered steps, named files,
   acceptance criteria, risks, validation.
 - For risky or ambiguous direction, run `oracle` over the plan first.
+- Use `orchestrator` to decide if work can proceed in parallel. Include any
+  proposed split, file owners, and shared interfaces in the plan.
 - Present the plan and **ask the user to approve, adjust, or reject.** Do not
   write code until approved.
 
 ### Gate 2 - Implement
-After approval, implement the plan yourself as the single writer - minimal,
-coherent changes that follow existing patterns. If you hit an unapproved
-scope/architecture/product choice, **stop and ask** rather than deciding
-silently. Run focused validation as you go.
+Follow the approved plan and `orchestrator` ownership rules. Validate the
+combined changes before review. **Stop and ask** about any unapproved scope,
+architecture, or product choice.
 
 ### Gate 3 - Review (APPROVAL REQUIRED on fixes)
-- Run fresh-context review subagents in parallel (`reviewer` for
-  correctness/regressions and tests/validation, `style-reviewer` for style/smells
-  which also runs the configured linters; add security/perf/docs angles when
-  warranted). Read-only, evidence with file:line.
-- Synthesize into: blockers / fixes worth doing now / optional / ignore.
-- Present the synthesis and **ask which to apply.** If reviewers surface an
+- Follow `orchestrator` for review depth. Run the selected review through
+  synthesis only, without `autofix`.
+- Present the findings and **ask which fixes to apply.** Do not apply fixes
+  before approval, including security fixes. If reviewers surface an
   unapproved decision, ask before acting.
 
 ### Gate 4 - Fix & verify
@@ -51,7 +50,5 @@ summary: what changed, validation evidence, anything deferred, and suggested
 next steps.
 
 ## Rules
-- One writer (the main agent). Subagents are read-only advisors/reviewers.
-- Match effort to the goal - a small feature shouldn't trigger five reviewers.
 - Stop early if the user says so, or if a blocking decision needs them.
 - Do not commit, push, or open a PR unless the user explicitly asks.

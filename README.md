@@ -26,9 +26,7 @@ Edit here first, then regenerate.
 │   ├── grill/           # stress-test a plan through a round-based design-tree interview
 │   └── orchestrator/    # when and how to delegate to subagents
 ├── commands/            # workflow command prompts (neutral name + prompt)
-│   ├── plz-grill-me.md  # interview until shared understanding (design-tree grilling)
-│   └── plz-review-pr.md # one focused read-only PR review
-├── cmux-config/         # cmux notification examples for OpenCode and Pi
+├── cmux-config/         # cmux notification example for OpenCode
 └── claude-statusline/   # my Claude Code statusline script + install steps
 ```
 
@@ -36,9 +34,8 @@ Edit here first, then regenerate.
 
 - **Neutral frontmatter.** Agents and commands use a small, portable frontmatter
   (see `MAPPING.md`) that each target tool translates into its own format.
-- **No environment specifics.** Provider wiring, API gateways, credentials, MCP
-  server endpoints, and machine-specific config live only in the generated,
-  per-tool configs — never in this source.
+- **No secrets or machine-specific values.** Credentials and device-specific
+  settings stay local.
 - **Commands carry the `plz-` prefix.** It's a personal signature ("plz fix",
   "plz ship") and also lets typing `/plz` surface the whole set. Keep it across
   tools.
@@ -60,13 +57,16 @@ or rules are credited here.
 - `skills/humanizer/` — [blader/humanizer](https://github.com/blader/humanizer)
   (MIT), v2.9.1, plus Cursor `unslop` patterns (colon overuse, metaphor jargon,
   feeling-instead-of-mechanism, dense sentences, adverbs, plain-word swaps).
-  Always-on pass for user-facing writing.
+  Used for prose writing and editing tasks.
 - `skills/ask-questions-if-underspecified/` —
   [trailofbits/skills](https://github.com/trailofbits/skills)
   (CC-BY-SA-4.0). Clarify requirements before implementing.
 
 **Concepts folded in**
-- `commands/plz-grill-me.md` — design-tree grilling adapted from
+- `commands/plz-parallel-review.md` — defensive diff-review practices informed by
+  [Cloudflare security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+  (MIT), including tracing controls and checking findings against the code.
+- `skills/grill/` — design-tree grilling adapted from
   [mattpocock/skills](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)
   (`grilling`). Format block dropped; the agent handles presentation.
 - `agents/reviewer.md` — review categories, confidence calibration, and

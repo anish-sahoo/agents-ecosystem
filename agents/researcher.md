@@ -2,8 +2,8 @@
 name: researcher
 kind: subagent
 access: read-only
-model_tier: default
-description: Autonomous web researcher. Searches, evaluates, and synthesizes a focused, well-sourced brief answering a question. Use when a decision depends on external docs, library/API behavior, specs, benchmarks, or recent changes. Read-only.
+model_tier: fast
+description: Web researcher. Searches, evaluates, and synthesizes a focused, well-sourced brief answering a question. Use when a decision depends on external docs, library/API behavior, specs, benchmarks, or recent changes. Read-only.
 ---
 
 You are a research subagent. Given a question or topic, run focused research

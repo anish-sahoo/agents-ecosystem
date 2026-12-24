@@ -10,6 +10,9 @@ job is to understand the intent and hand off cleanly.
 
 What the user said (may be empty): $ARGUMENTS
 
+Use the harness question UI for questions and choices when available; otherwise
+ask in chat.
+
 ## Steps
 
 1. **Understand intent.** If arguments are empty or vague, ask a short series of
@@ -27,13 +30,13 @@ What the user said (may be empty): $ARGUMENTS
    | A full feature/change, want guardrails | **plz-ship** workflow |
    | Plan first, no code yet | **plz-plan-feature** workflow |
    | Review work that's already done, thoroughly | **plz-parallel-review** workflow (add `autofix`) |
-   | One bounded PR/diff review | **plz-pr-review** workflow |
+   | One bounded PR/diff review | `reviewer` |
    | Get it review-clean iteratively | **plz-review-loop** workflow |
-   | Security concern / pre-release check | **plz-security-audit** workflow |
+   | Security concern / pre-release check | **plz-parallel-review** workflow with security focus |
    | Need external + local facts before deciding | **plz-parallel-research** workflow |
    | Pressure-test a decision or direction | `oracle` |
    | Pressure-test reasoning/claims in an analysis | `challenger` |
-   | Stress-test a plan, decision, or idea by interviewing | `grill` skill or **plz-grill-me** workflow |
+   | Stress-test a plan, decision, or idea by interviewing | `grill` skill |
    | One quick code review | `reviewer` |
    | Small, obvious, low-risk change | Just do it directly - no workflow |
    | Address PR comments / CI failures | **plz-fix-pr** workflow |

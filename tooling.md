@@ -27,7 +27,7 @@ Tools and environment I develop with. Only entries I actually use are listed.
 
 ## Workflow style
 - Heavy on code review and code quality; light on ceremony.
-- Single-writer + read-only advisor/reviewer pattern.
+- One writer per file. See `skills/orchestrator/` for parallel implementation.
 - Parallel review and parallel security passes for non-trivial changes.
 - Approval checkpoints for full features rather than fully autonomous runs.
 - Use `wt` to create, switch, and remove task worktrees. Keep version-control

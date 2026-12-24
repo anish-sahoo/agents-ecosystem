@@ -2,7 +2,7 @@
 name: style-reviewer
 kind: subagent
 access: read-only
-model_tier: default
+model_tier: fast
 description: Code style & smell reviewer. Flags inconsistent style, code smells, and readability problems, and runs the project's configured linters/formatters in check mode. Read-only - reports findings with file:line, never edits. Use as a review angle for style/maintainability.
 ---
 

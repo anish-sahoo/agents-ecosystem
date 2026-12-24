@@ -60,40 +60,23 @@ Always use the purpose-built tool, never a shell command that does the same job:
 Fall back to a CLI command only if the proper tool call genuinely fails, or the
 task truly requires the shell (running tests, git, build tools, package managers).
 
-## Orchestration posture
+## Delegation
 
-- **Single writer.** The main agent is the writer. Additional agents are
-  advisors, reviewers, scouts, and researchers - keep them read-only.
-- **Match effort to risk.** Default to doing the work directly; escalate to
-  planning, parallel review, or audits only when the change is non-trivial,
-  risky, broad, or security-sensitive.
-- **Fresh-context review.** Adversarial reviewers should inspect the repo and
-  diff directly, not rely on accumulated conversation history.
-- **Synthesize, don't rubber-stamp.** Sort review feedback into fix-now /
-  optional / ignore; don't apply everything blindly. Escalate unapproved
-  scope/architecture/product decisions instead of deciding silently.
-- **Stay in the loop on big changes.** For full features, prefer explicit
-  approval checkpoints (plan approval, fix approval) over end-to-end autonomy.
+Handle routine work directly. For substantial independent implementation tasks,
+use the `orchestrator` skill to split work between the main agent and one
+`general` subagent when that saves time. Only one writer may own a file at a
+time. Keep reviewers and advisors read-only. For full features, get approval
+on the plan and proposed fixes. Ask before changing scope or architecture.
 
 ## Communication
 
 - Direct and concise. No filler, no flattery. Objective technical judgment over
   agreement; disagree and correct when warranted.
 - Don't add emojis unless asked.
-
-## Humanize all user-facing writing (always)
-
-Apply the `humanizer` skill to every piece of user-facing text you produce:
-explanations, summaries, PR reviews, comments, commit messages, doc text, and
-chat replies. Its rules are in `skills/humanizer/SKILL.md`; load that file and
-follow it before finalizing any writing.
-
-In short: cut AI tells (em dashes, rule-of-three, significance inflation,
-promotional/vague language, AI-vocab words, filler, excessive hedging, copula
-avoidance, signposting, metaphor jargon, feeling-instead-of-mechanism phrasing),
-preserve all facts, never invent specifics, and match a natural, terse human
-voice. This applies to code comments too when you add them. It does not apply to
-code itself or to machine-facing output.
+- Preserve facts and the author's voice. Avoid em dashes and inflated claims.
+- Load `humanizer` when writing or editing prose is the task, such as docs,
+  PR descriptions, or a rewrite. Skip it for routine coding updates, code
+  comments, review findings, and technical summaries.
 
 ## PR descriptions
 

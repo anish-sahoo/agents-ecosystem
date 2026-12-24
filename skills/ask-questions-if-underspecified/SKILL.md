@@ -36,6 +36,10 @@ If multiple plausible interpretations exist, assume it is underspecified.
 
 ### 2) Ask must-have questions first (keep it small)
 
+Always use the harness's question UI or question tool when one is available.
+Do not ask the same questions in ordinary chat instead. If the harness has no
+question tool, or it is unavailable, ask in chat.
+
 Ask 1-5 questions in the first pass. Prefer questions that eliminate whole branches of work.
 
 Make questions easy to answer:
